@@ -34,15 +34,19 @@ struct modifier_mapping {
                                                                                                 0))) {
       if (CFDictionaryGetTypeID() == CFGetTypeID(*cf_hid_event_service_properties)) {
         auto hid_event_service_properties = static_cast<CFDictionaryRef>(*cf_hid_event_service_properties);
-        if (auto cf_pairs = CFDictionaryGetValue(hid_event_service_properties, CFSTR("HIDKeyboardModifierMappingPairs"))) {
+        if (auto cf_pairs = CFDictionaryGetValue(hid_event_service_properties,
+                                                 CFSTR("HIDKeyboardModifierMappingPairs"))) {
           if (CFArrayGetTypeID() == CFGetTypeID(cf_pairs)) {
             auto pairs = static_cast<CFArrayRef>(cf_pairs);
             auto size = CFArrayGetCount(pairs);
             for (CFIndex i = 0; i < size; ++i) {
-              if (auto pair = cf::get_cf_array_value<CFDictionaryRef>(pairs, i)) {
+              if (auto pair = cf::get_cf_array_value<CFDictionaryRef>(pairs,
+                                                                      i)) {
                 if (CFDictionaryGetTypeID() == CFGetTypeID(pair)) {
-                  if (auto src = pqrs::cf::make_number<int64_t>(CFDictionaryGetValue(pair, CFSTR("HIDKeyboardModifierMappingSrc")))) {
-                    if (auto dst = pqrs::cf::make_number<int64_t>(CFDictionaryGetValue(pair, CFSTR("HIDKeyboardModifierMappingDst")))) {
+                  if (auto src = pqrs::cf::make_number<int64_t>(CFDictionaryGetValue(pair,
+                                                                                     CFSTR("HIDKeyboardModifierMappingSrc")))) {
+                    if (auto dst = pqrs::cf::make_number<int64_t>(CFDictionaryGetValue(pair,
+                                                                                       CFSTR("HIDKeyboardModifierMappingDst")))) {
                       auto s = std::bit_cast<uint64_t>(*src);
                       auto d = std::bit_cast<uint64_t>(*dst);
 

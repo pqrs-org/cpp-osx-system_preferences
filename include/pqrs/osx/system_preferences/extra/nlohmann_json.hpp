@@ -17,24 +17,29 @@ namespace pqrs::osx::system_preferences {
 
 inline void to_json(nlohmann::json& j, const properties& value) {
   j = nlohmann::json::object({
-      {"use_fkeys_as_standard_function_keys", value.get_use_fkeys_as_standard_function_keys()},
-      {"scroll_direction_is_natural", value.get_scroll_direction_is_natural()},
+      {"use_fkeys_as_standard_function_keys",
+       value.get_use_fkeys_as_standard_function_keys()},
+      {"scroll_direction_is_natural",
+       value.get_scroll_direction_is_natural()},
   });
 }
 
 inline void from_json(const nlohmann::json& j, properties& value) {
   using namespace std::string_literals;
 
-  json::requires_object(j, "json");
+  json::requires_object(j,
+                        "json");
 
   for (const auto& [k, v] : j.items()) {
     if (k == "use_fkeys_as_standard_function_keys") {
-      json::requires_boolean(v, "`"s + k + "`");
+      json::requires_boolean(v,
+                             "`"s + k + "`");
 
       value.set_use_fkeys_as_standard_function_keys(v.get<bool>());
 
     } else if (k == "scroll_direction_is_natural") {
-      json::requires_boolean(v, "`"s + k + "`");
+      json::requires_boolean(v,
+                             "`"s + k + "`");
 
       value.set_scroll_direction_is_natural(v.get<bool>());
 

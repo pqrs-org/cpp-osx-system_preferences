@@ -30,8 +30,10 @@ void run_nlohmann_json_test() {
 
       nlohmann::json json = p1;
       expect(json == nlohmann::json::object({
-                         {"use_fkeys_as_standard_function_keys", true},
-                         {"scroll_direction_is_natural", false},
+                         {"use_fkeys_as_standard_function_keys",
+                          true},
+                         {"scroll_direction_is_natural",
+                          false},
                      }));
 
       // from_json
@@ -51,19 +53,22 @@ void run_nlohmann_json_test() {
 
     exception_test<pqrs::osx::system_preferences::properties>(
         nlohmann::json::object({
-            {"use_fkeys_as_standard_function_keys", nlohmann::json()},
+            {"use_fkeys_as_standard_function_keys",
+             nlohmann::json()},
         }),
         "`use_fkeys_as_standard_function_keys` must be boolean, but is `null`");
 
     exception_test<pqrs::osx::system_preferences::properties>(
         nlohmann::json::object({
-            {"scroll_direction_is_natural", nlohmann::json()},
+            {"scroll_direction_is_natural",
+             nlohmann::json()},
         }),
         "`scroll_direction_is_natural` must be boolean, but is `null`");
 
     exception_test<pqrs::osx::system_preferences::properties>(
         nlohmann::json::object({
-            {"use-fkeys-as-standard-function-keys", nlohmann::json()},
+            {"use-fkeys-as-standard-function-keys",
+             nlohmann::json()},
         }),
         "unknown key: `use-fkeys-as-standard-function-keys`");
   };

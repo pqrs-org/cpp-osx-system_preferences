@@ -22,7 +22,8 @@ enum class host {
                                                                 CFStringRef application_id) {
   std::optional<bool> value = std::nullopt;
 
-  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key, application_id))) {
+  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key,
+                                                          application_id))) {
     if (CFBooleanGetTypeID() == CFGetTypeID(*v)) {
       value = CFBooleanGetValue(static_cast<CFBooleanRef>(*v));
     }
@@ -35,10 +36,13 @@ enum class host {
                                                                   CFStringRef application_id) {
   std::optional<float> value = std::nullopt;
 
-  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key, application_id))) {
+  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key,
+                                                          application_id))) {
     if (CFNumberGetTypeID() == CFGetTypeID(*v)) {
       float vv;
-      if (CFNumberGetValue(static_cast<CFNumberRef>(*v), kCFNumberFloatType, &vv)) {
+      if (CFNumberGetValue(static_cast<CFNumberRef>(*v),
+                           kCFNumberFloatType,
+                           &vv)) {
         value = vv;
       }
     }
@@ -51,7 +55,8 @@ enum class host {
                                                                               CFStringRef application_id) {
   cf::cf_ptr<CFDictionaryRef> result;
 
-  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key, application_id))) {
+  if (auto v = cf::adopt_cf_ptr(CFPreferencesCopyAppValue(key,
+                                                          application_id))) {
     if (CFDictionaryGetTypeID() == CFGetTypeID(*v)) {
       result = static_cast<CFDictionaryRef>(*v);
     }
@@ -112,7 +117,9 @@ enum class host {
                                                        get_host_name(host)))) {
     if (CFNumberGetTypeID() == CFGetTypeID(*v)) {
       float vv;
-      if (CFNumberGetValue(static_cast<CFNumberRef>(*v), kCFNumberFloatType, &vv)) {
+      if (CFNumberGetValue(static_cast<CFNumberRef>(*v),
+                           kCFNumberFloatType,
+                           &vv)) {
         value = vv;
       }
     }

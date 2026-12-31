@@ -51,7 +51,8 @@ public:
                                                                                  0))) {
         if (CFDictionaryGetTypeID() == CFGetTypeID(*property)) {
           auto dict = static_cast<CFDictionaryRef>(*property);
-          if (auto value = pqrs::cf::make_number<int32_t>(CFDictionaryGetValue(dict, CFSTR("HIDFKeyMode")))) {
+          if (auto value = pqrs::cf::make_number<int32_t>(CFDictionaryGetValue(dict,
+                                                                               CFSTR("HIDFKeyMode")))) {
             use_fkeys_as_standard_function_keys_ = *value;
           }
         }
@@ -85,8 +86,10 @@ struct hash<pqrs::osx::system_preferences::properties> final {
   [[nodiscard]] std::size_t operator()(const pqrs::osx::system_preferences::properties& value) const noexcept {
     std::size_t h = 0;
 
-    pqrs::hash::combine(h, value.get_use_fkeys_as_standard_function_keys());
-    pqrs::hash::combine(h, value.get_scroll_direction_is_natural());
+    pqrs::hash::combine(h,
+                        value.get_use_fkeys_as_standard_function_keys());
+    pqrs::hash::combine(h,
+                        value.get_scroll_direction_is_natural());
 
     return h;
   }
